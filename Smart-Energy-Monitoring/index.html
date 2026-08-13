@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Energy Monitoring</title>
+</head>
+
+<body>
+
+    <h1>Smart Energy Monitoring System</h1>
+
+    <p>
+        Cloud-Based Energy Monitoring using Firebase
+    </p>
+
+    <button onclick="alert('Project is working!')">
+        Start Monitoring
+    </button>
+
+
+    <script type="module">
+
+     import { initializeApp } 
+from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    push,
+    set
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+
+import firebaseConfig from "./firebase-config.js";
+
+const app = initializeApp(firebaseConfig);
+
+const database = getDatabase(app);
+
+console.log("Firebase Realtime Database connected!");
+
+
+document.querySelector("button").addEventListener("click", async () => {
+
+    const voltage = 230;
+    const current = 5;
+    const power = voltage * current;
+    const energy = power / 1000;
+
+    const timestamp = new Date().toLocaleString();
+
+    const energyRef = push(ref(database, "energyData"));
+
+    await set(energyRef, {
+        voltage: voltage,
+        current: current,
+        power: power,
+        energy: energy,
+        timestamp: timestamp
+    });
+
+    alert("Energy data saved successfully!");
+
+    console.log("Energy data saved:", {
+        voltage,
+        current,
+        power,
+        energy,
+        timestamp
+    });
+
+});
+    </script>
+
+</body>
+
+</html>
